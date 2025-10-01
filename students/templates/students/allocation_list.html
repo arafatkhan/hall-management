@@ -1,0 +1,102 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Allocations - Hall Management{% endblock %}
+{% block page_title %}Allocation History{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'allocate_seat' %}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> New Allocation
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-8">
+                <h5 class="mb-0">
+                    <i class="bi bi-list-check"></i> All Allocations
+                </h5>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <!-- Filters -->
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <form method="get">
+                    <select name="status" class="form-control" onchange="this.form.submit()">
+                        <option value="">All Allocations</option>
+                        <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+                        <option value="released" {% if status_filter == 'released' %}selected{% endif %}>Released</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        {% if allocations %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Student</th>
+                            <th>Roll</th>
+                            <th>Seat</th>
+                            <th>Block</th>
+                            <th>Room</th>
+                            <th>Allocation Date</th>
+                            <th>Release Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for allocation in allocations %}
+                        <tr>
+                            <td>{{ allocation.student.name }}</td>
+                            <td>{{ allocation.student.roll }}</td>
+                            <td>{{ allocation.seat.seat_number }}</td>
+                            <td>{{ allocation.seat.room.block.block_name }}</td>
+                            <td>{{ allocation.seat.room.room_number }}</td>
+                            <td>{{ allocation.allocation_date|date:"M d, Y H:i" }}</td>
+                            <td>
+                                {% if allocation.release_date %}
+                                    {{ allocation.release_date|date:"M d, Y H:i" }}
+                                {% else %}
+                                    <span class="text-muted">Not Released</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if allocation.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Released</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if allocation.is_active %}
+                                    <a href="{% url 'release_seat' allocation.id %}" class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-box-arrow-right"></i> Release
+                                    </a>
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <i class="bi bi-list-check" style="font-size: 3rem; color: #ccc;"></i>
+                <h5 class="text-muted mt-2">No allocations found</h5>
+                <p class="text-muted">Try adjusting your filter criteria or create a new allocation.</p>
+                <a href="{% url 'allocate_seat' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create First Allocation
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

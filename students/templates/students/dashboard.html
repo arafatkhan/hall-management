@@ -1,0 +1,190 @@
+{% extends 'students/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Dashboard - Hall Management{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="text-primary">Total Seats</h5>
+                        <h2 class="mb-0">{{ total_seats }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-grid-3x3 text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="text-success">Occupied Seats</h5>
+                        <h2 class="mb-0">{{ occupied_seats }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-check-circle text-success" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="text-warning">Vacant Seats</h5>
+                        <h2 class="mb-0">{{ vacant_seats }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-circle text-warning" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="text-info">Occupancy</h5>
+                        <h2 class="mb-0">{{ occupancy_percentage }}%</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-pie-chart text-info" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card danger">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="text-danger">Total Students</h5>
+                        <h2 class="mb-0">{{ total_students }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-people text-danger" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="text-primary">Total Blocks</h5>
+                        <h2 class="mb-0">{{ total_blocks }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-building text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="text-success">Total Rooms</h5>
+                        <h2 class="mb-0">{{ total_rooms }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-door-open text-success" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-list-check"></i>
+                    Recent Allocations
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_allocations %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Seat</th>
+                                    <th>Block</th>
+                                    <th>Allocation Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for allocation in recent_allocations %}
+                                <tr>
+                                    <td>{{ allocation.student.name }}</td>
+                                    <td>{{ allocation.seat.seat_number }}</td>
+                                    <td>{{ allocation.seat.room.block.block_name }}</td>
+                                    <td>{{ allocation.allocation_date|date:"M d, Y H:i" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center">
+                        <a href="{% url 'allocation_list' %}" class="btn btn-outline-primary">
+                            View All Allocations
+                        </a>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No recent allocations found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-speedometer2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'student_create' %}" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> Add New Student
+                    </a>
+                    <a href="{% url 'allocate_seat' %}" class="btn btn-success">
+                        <i class="bi bi-plus-circle"></i> Allocate Seat
+                    </a>
+                    <a href="{% url 'seat_list' %}" class="btn btn-info">
+                        <i class="bi bi-grid-3x3"></i> View All Seats
+                    </a>
+                    <a href="{% url 'admin:index' %}" class="btn btn-secondary">
+                        <i class="bi bi-gear"></i> Admin Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

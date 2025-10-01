@@ -1,0 +1,76 @@
+# ============================
+# Project: Hall Seat Management System (Django + PostgreSQL)
+# ============================
+
+## Step 1: Project Setup
+Create a new Django project named `hall_management`.
+Make sure it is connected with PostgreSQL (database name: hall_db, user: postgres, password: 1234).
+Also create a Django app named `students`.
+
+## Step 2: Install Dependencies
+Install these dependencies:
+- psycopg2 (PostgreSQL connector)
+- django-crispy-forms (for better forms UI)
+- django-widget-tweaks (optional for form styling)
+
+## Step 3: Configure PostgreSQL
+Inside `settings.py`, configure PostgreSQL as the default database:
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'hall_db',
+        'USER': 'postgres',
+        'PASSWORD': '1234',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+
+## Step 4: Create Models
+Inside `students/models.py` create models:
+- Student (student_id, name, roll, department, semester, phone, guardian_name)
+- Block (block_id, block_name)
+- Room (room_id, block, room_number, total_seats)
+- Seat (seat_id, room, seat_number, status=choices[‘occupied’, ‘vacant’])
+- Allocation (allocation_id, student, seat, allocation_date, release_date)
+
+## Step 5: Register Models in Admin
+In `students/admin.py` register all models so they can be managed from Django Admin.
+
+## Step 6: Apply Migrations
+Run makemigrations and migrate so that tables are created in PostgreSQL.
+
+## Step 7: Create Views & Templates
+- Student List, Create, Edit, Delete
+- Seat List (show which seats are vacant/occupied)
+- Allocate Seat (form to assign student to a seat)
+- Dashboard (show statistics: total seats, occupied, vacant)
+
+## Step 8: URLs Setup
+Configure URLs for:
+- /students/
+- /seats/
+- /allocations/
+- /dashboard/
+
+## Step 9: Authentication
+Enable Django’s built-in authentication.
+- Only Admin can login and manage seats.
+- Add login/logout pages.
+
+## Step 10: Basic Styling
+Use Bootstrap + crispy forms for simple UI.
+
+## Step 11: Testing
+Insert some demo data:
+- 2 blocks (A, B)
+- 3 rooms per block
+- 10 seats per room
+- 5 students
+- Allocate them to random seats
+
+## Step 12: Run Project
+Run the development server:
+python manage.py runserver
+
+Check dashboard and verify seat allocation works.
